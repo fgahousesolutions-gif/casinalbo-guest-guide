@@ -5,417 +5,141 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design Flat | 3' Baggiovara &amp; Maranello - Guida Ospiti</title>
   <style>
-    :root {
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #172554;
-      --muted: #64748b;
-      --accent: #0f172a;
-      --accent-2: #1e293b;
-      --border: #e5e7eb;
-      --soft: #f8fafc;
-      --warning-bg: #fff7ed;
-      --warning-border: #fed7aa;
-      --warning-text: #9a3412;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      --radius: 18px;
-      --link: #1d4ed8;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: none;
-    }
-
-    a:hover { text-decoration: underline; }
-
-    .container {
-      width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .hero-image {
-      width: 100%;
-      height: 260px;
-      background: linear-gradient(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.12)), url("./cover.jpg") center/cover no-repeat;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 30px;
-      line-height: 1.2;
-      color: var(--accent);
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 22px;
-      color: var(--accent);
-    }
-
-    h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      color: var(--accent);
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .intro-text {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .btn,
-    .btn-secondary,
-    .lang-btn {
-      min-height: 50px;
-      border-radius: 14px;
-      border: 2px solid var(--accent-2);
-      font-size: 16px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      transition: 0.2s ease;
-      text-align: center;
-    }
-
-    .btn,
-    .btn-secondary {
-      flex: 1 1 220px;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn:hover {
-      background: #020617;
-      text-decoration: none;
-    }
-
-    .btn-secondary,
-    .lang-btn {
-      background: var(--soft);
-      color: var(--accent);
-    }
-
-    .btn-secondary:hover,
-    .lang-btn:hover {
-      background: #eef2f7;
-      text-decoration: none;
-    }
-
-    .lang-btn {
-      flex: 1 1 120px;
-    }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .info-item { margin-bottom: 18px; }
-
-    .label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .value {
-      font-size: 16px;
-      color: #0f172a;
-    }
-
-    .note {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .accordion {
-      display: grid;
-      gap: 12px;
-    }
-
-    details {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--soft);
-      overflow: hidden;
-    }
-
-    summary {
-      list-style: none;
-      min-height: 56px;
-      padding: 15px 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: "+";
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      background: #fff;
-      color: var(--accent);
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    details[open] summary::after { content: "-"; }
-
-    .details-content {
-      padding: 0 18px 18px;
-      color: #0f172a;
-    }
-
-    .steps,
-    .list {
-      margin: 0;
-      padding-left: 24px;
-    }
-
-    .steps li,
-    .list li {
-      margin-bottom: 10px;
-      font-size: 16px;
-    }
-
-    .photo-note {
-      margin: 12px 0 4px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .photo-note img {
-      width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-      background: #fff;
-    }
-
-    .photo-note figcaption {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .photo-pair {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .highlight {
-      margin: 14px 0;
-      padding: 14px 16px;
-      border: 1px solid var(--warning-border);
-      border-radius: 14px;
-      background: var(--warning-bg);
-      color: var(--warning-text);
-      font-weight: 700;
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .mini-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--soft);
-      padding: 16px;
-    }
-
-    .place-list {
-      display: grid;
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .place-list li {
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .place-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .place-list a {
-      display: inline-block;
-      margin-bottom: 3px;
-      font-weight: 700;
-    }
-
-    .cta-card,
-    .ecosystem-card { text-align: center; }
-
-    .cta-text,
-    .ecosystem-text {
-      max-width: 640px;
-      margin: 0 auto 18px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .ecosystem-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    }
-
-    .ecosystem-kicker {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--warning-border);
-      background: var(--warning-bg);
-      color: var(--warning-text);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+:root {
+ --bg:#f3f0e9;--paper:#fffdf8;--text:#35443e;--muted:#5d6a61;--border:#d9dacf;
+ --primary:#426054;--primary-hover:#304a40;--gold:#d9c6a4;--gold-dark:#80623b;--dark:#344b40;
+ --shadow:0 6px 26px rgba(80,50,35,.07);--radius:15px;
+ --serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--text);background:var(--bg);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1184px;margin:0 auto;padding:20px 26px 35px}
+a{color:var(--primary);text-underline-offset:3px}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ad8b54;outline-offset:3px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 0 18px}
+.site-brand{display:flex;flex-direction:column;line-height:1.04;color:var(--text);text-decoration:none}
+.site-brand:hover{text-decoration:none}.site-brand strong{font:400 25px/1.12 var(--serif);letter-spacing:-.04em}
+.site-brand small{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold-dark);font-weight:700;margin-top:5px}
+.site-nav{display:flex;gap:20px;align-items:center}.site-nav>a{font-size:13px;font-weight:650;color:var(--text);text-decoration:none}
+.language-menu{appearance:none;min-height:44px;background:var(--paper);border:1px solid #bcc5b8;border-radius:999px;padding:11px 33px 11px 16px;font:650 13px var(--sans);color:var(--text);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2348362e' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-size:10px 7px;background-repeat:no-repeat;background-position:right 13px center}
+.hero{display:grid;grid-template-columns:52% 48%;min-height:420px;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px}
+.hero-media{position:relative;min-width:0;background:#d9c4aa;min-height:420px}
+.hero-media img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;display:block}
+.hero-fallback{position:absolute;inset:0;background:linear-gradient(125deg,#d9c4aa,#986346);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#4a3429;font:26px var(--serif)}
+.hero-content{background:var(--dark);color:#fffdf8;padding:39px 32px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.17;letter-spacing:-.027em;margin:0}
+h1{font-size:clamp(35px,4.35vw,57px);text-wrap:balance;color:#fffdf8}
+h2{font-size:clamp(27px,3vw,37px)}h3{font-size:25px}p{margin:0}
+.subtitle{color:#f1e9dc;font-size:16px}.hero-content #subtitle-1{order:-1;color:#ead7ad;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 13px}
+.space-top{margin-top:17px}
+.button-grid{display:flex;flex-wrap:wrap;gap:8px}.primary-grid{margin-top:24px}.docs-grid{margin-top:9px}
+.action-btn,.doc-btn,.mini-btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:11px 16px;border:1px solid var(--primary);border-radius:8px;font:650 14px/1.35 var(--sans);text-align:center;text-decoration:none;transition:background .16s ease}
+.action-btn{background:var(--primary);color:var(--paper)}.action-btn:hover{background:var(--primary-hover);text-decoration:none}
+.doc-btn,.mini-btn{background:transparent;color:var(--primary);border-color:#a6b0a1}.doc-btn:hover,.mini-btn:hover{background:#e3e7df;text-decoration:none}
+.hero .primary-grid a{flex:1 1 124px;background:var(--gold);border-color:var(--gold);color:#2e4037}.hero .primary-grid a:hover{background:#e9d4b0}
+.hero .docs-grid a{flex:1 1 120px;border-color:#839487;color:#fffdf8;font-size:13px;padding:10px 12px}.hero .docs-grid a:hover{background:#496358}
+.hidden{display:none!important}
+.card{margin:0 0 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);padding:24px 28px;box-shadow:var(--shadow)}
+.card h2{margin-bottom:12px}
+#transfer-card{border-top:3px solid #b78a5f;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,270px);gap:8px 26px;align-items:center}
+#transfer-card h2{grid-column:1;font-size:clamp(25px,2.7vw,34px);margin:0}#transfer-card .section-intro{grid-column:1;margin:0}#transfer-card .explore-actions{grid-column:2;grid-row:1/span 2;margin:0}#transfer-card .action-btn{width:100%}
+.section-intro,.muted,.note{color:var(--muted)}
+.info-grid,.useful-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px}
+.info-stack,.stack{display:grid;gap:14px}.info-item,.useful-item{min-width:0;border-bottom:1px solid #e5e6db;padding:5px 0 12px;overflow-wrap:anywhere}
+.info-item:last-child,.useful-item:last-child{border-bottom:0}
+.label{display:block;color:var(--gold-dark);font-size:11px;font-weight:750;letter-spacing:.10em;text-transform:uppercase;margin-bottom:4px}
+.value{font-size:17px;font-weight:650}.note,.muted{font-size:14px}
+#info-card h2,#useful-card h2{font-size:24px;margin-bottom:16px}
+#useful-card .value{font-size:15px}.useful-actions,.explore-actions,.ecosystem-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.mini-btn{font-size:13px;padding:9px 12px}.explore-actions a{flex:1 1 160px}
+ul{margin:0;padding-left:22px}li+li{margin-top:8px}li a{overflow-wrap:anywhere}
+.accordion-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.accordion-title{font:400 clamp(24px,2.65vw,31px)/1.2 var(--serif);letter-spacing:-.025em}
+.accordion-icon{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1px solid #b0b9ab;display:grid;place-items:center;font:23px/1 var(--sans);color:var(--primary)}
+.accordion-panel{margin-top:16px}.accordion-panel>h2{display:none}.card.collapsed .accordion-panel{display:none}.card.collapsed .accordion-icon{transform:rotate(-90deg)}
+.power-card{background:#fff7f1;border-left:3px solid #a34a36}.power-card .accordion-title,.power-card .accordion-icon{color:#923e30}
+.laundry-photo-link{display:block;max-width:560px;margin:18px auto 0;border-radius:12px;overflow:hidden;cursor:zoom-in}.laundry-photo-link img{display:block;width:100%;height:auto}.laundry-photo-hint{text-align:center;font-size:14px;color:var(--muted);margin:8px 0 0}
+#groceries-card .section-intro{margin-bottom:13px}
+.territory{padding:27px 0 15px}.territory h2{margin:0 0 15px}.territory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feature{display:flex;flex-direction:column;justify-content:flex-end;min-height:350px;padding:26px;isolation:isolate;position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #d5c6b7;color:#fffdf8;background:#344b40 center/cover no-repeat;text-decoration:none}
+.feature::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(49,27,19,.02),rgba(49,27,19,.28) 32%,rgba(49,27,19,.90) 79%,rgba(49,27,19,.96))}
+.feature:hover{text-decoration:none}.feature:hover::before{background:linear-gradient(180deg,rgba(49,27,19,.02),rgba(49,27,19,.35) 32%,rgba(49,27,19,.94) 79%,rgba(49,27,19,.99))}
+.feature-city{background-image:url("./modena-territory.webp")}.feature-motor{background-image:url("./motor-valley-illustration.webp");background-position:center 45%}
+.feature h3{color:#fffdf8;font-size:clamp(30px,3.3vw,40px);margin:0 0 8px}.feature p{font-size:15px;color:#f7ede4;max-width:43ch;margin:0 0 14px}
+.feature-label,.feature-link{font-weight:650;color:#f1d8b0}.feature-label{text-transform:uppercase;letter-spacing:.13em;font-size:11px;margin:0 0 9px}.feature-link{font-size:14px}.feature-link::after{content:" →"}
+.image-note{position:absolute;top:14px;right:14px;border-radius:5px;background:#30251cc4;color:white;font-size:10px;padding:4px 8px}
+.explore-card{padding:26px 28px}.explore-card .explore-actions{max-width:500px}.ecosystem-card{text-align:center;padding:35px 28px;background:linear-gradient(120deg,#fffdf8,#e7eadd)}
+.ecosystem-kicker{font-size:11px;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin:0 0 9px}.ecosystem-text{color:var(--muted);max-width:62ch;margin:auto}.ecosystem-actions{justify-content:center}
+@media(max-width:850px){.hero{grid-template-columns:49% 51%}.hero-content{padding:30px 24px}.hero-media{min-height:365px}.site-nav{gap:12px}#transfer-card{grid-template-columns:1fr}#transfer-card .explore-actions{grid-column:1;grid-row:auto;margin-top:8px;max-width:270px}.feature{min-height:320px;padding:22px}}
+@media(max-width:700px){.wrap{padding:12px 12px 26px}.site-header{padding-bottom:12px;gap:8px}.site-brand strong{font-size:20px}.site-brand small{font-size:9px;letter-spacing:.11em}.site-nav>a{display:none}.site-nav{gap:0}.language-menu{font-size:12px;max-width:126px;padding-left:12px}.hero{grid-template-columns:1fr;min-height:0;margin-bottom:14px}.hero-media{min-height:235px;height:235px}.hero-content{padding:27px 20px}h1{font-size:clamp(34px,8.5vw,47px)}.hero .docs-grid a{flex:1 1 100%;min-height:43px}.card{padding:20px 19px;margin-bottom:12px}.info-grid,.useful-grid{grid-template-columns:1fr;gap:12px}.info-stack,.stack{gap:9px}.info-item{padding:3px 0 10px}.info-stack:first-child .info-item:last-child{border-bottom:1px solid #e5e6db}.territory{padding:18px 0 12px}.territory-grid{grid-template-columns:1fr;gap:13px}.feature{min-height:305px;padding:22px}.explore-actions a{flex:1 1 100%}.ecosystem-card{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 
-    /* Avviso corrente: card autonoma, coerente con la guida */
-    .power-card {
-      background: #fff7ed;
-      border: 2px solid #f59e0b;
-    }
-    .power-card { padding: 12px; }
-    .power-card details { background: transparent; border: 0; }
-    .power-card summary { color: #92400e; }
-    .power-card .details-content { color: #78350f; padding-top: 4px; }
-    .power-card p { margin: 0 0 12px; }
-    .power-card ol { margin: 0; padding-left: 24px; }
-    .power-card li { margin-bottom: 7px; }
-    .power-card li:last-child { margin-bottom: 0; }
+.container{max-width:1184px;margin:auto;padding:20px 26px 35px}
+.hero-media{background:url("./cover.jpg") center/cover no-repeat}
+.hero-content .subtitle{order:-1;color:#ead7ad;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.hero-content h1{margin-bottom:7px}.listing-name{color:#d8e2d9;font-size:15px;margin-bottom:15px}.intro-text{color:#f3eee6;font-size:15px}
+.button-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid var(--primary);border-radius:8px;font:650 13px/1.35 var(--sans);text-align:center;text-decoration:none}
+.btn{background:var(--primary);color:var(--paper)}.btn:hover{background:var(--primary-hover);text-decoration:none}.btn-secondary{background:transparent;color:var(--primary);border-color:#a6b0a1}.btn-secondary:hover{background:#e3e7df;text-decoration:none}
+.hero .button-row{margin-top:20px}.hero .btn{flex:1 1 124px;background:var(--gold);border-color:var(--gold);color:#2e4037}
+.grid-2,.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 30px}
+.info-item{padding:10px 0 12px}.info-item:last-child{padding-bottom:0}
+.instructions-heading{margin:20px 0 12px}
+.accordion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;margin-bottom:16px}
+.accordion>details{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
+.accordion>details[open]{grid-column:1/-1}
+.accordion>details>summary{list-style:none;min-height:64px;height:100%;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font:400 clamp(18px,1.9vw,23px)/1.25 var(--serif);overflow-wrap:anywhere;letter-spacing:-.02em}
+.accordion>details[open]>summary{height:auto}
+summary::-webkit-details-marker{display:none}
+.accordion>details>summary:after{content:"+";display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;border:1px solid #b0b9ab;background:#e7ebe1;color:var(--primary);font:20px/1 var(--sans)}
+.accordion>details[open]>summary:after{content:"−"}
+.accordion>details>summary:hover{background:#edf0e8}
+.accordion>details>summary:focus-visible{outline:3px solid #ad8b54;outline-offset:-3px}
+.accordion>details.power-card{background:#fff7f1;border-left:3px solid #a34a36;color:#923e30}
+.accordion>details.power-card>summary:after{background:#fae7dc;color:#923e30;border-color:#e2c3b4}
+.details-content{padding:18px 22px 22px;border-top:1px solid var(--border);color:var(--text);font-size:15px}
+.details-content p+p{margin-top:9px}.details-content p+ol,.details-content p+ul{margin-top:10px}
+ol{padding-left:22px;margin:0}li+li{margin-top:8px}
+.highlight,.quiet-hours{background:#eaf0e7;border-left:3px solid #6f8b77;padding:12px 15px;border-radius:6px;margin:12px 0}
+.quiet-hours p+p{margin-top:6px}.quiet-hours p{font-weight:650}
+.photo-note{margin:14px 0;max-width:520px;min-width:0}
+.photo-note img{object-fit:contain;display:block;width:100%;max-height:440px;border-radius:9px;background:#ecebe2}
+.photo-note figcaption{color:var(--muted);font-size:13px;padding:5px 0}
+.photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini-card{border:1px solid var(--border);padding:16px 18px;border-radius:12px;background:#fbfaf5;min-width:0}
+.mini-card h3{margin-bottom:8px;font-size:23px}
+#transfer-card .section-intro{font-size:15px}.transfer-hint{margin-top:7px;color:var(--muted);font-size:13px}
+#transfer-card .explore-actions{grid-row:1/span 3}
+.territory .feature p{margin:0 0 12px}.feature::before{background:linear-gradient(180deg,rgba(28,39,32,.02),rgba(28,39,32,.3) 34%,rgba(28,39,32,.91) 79%,rgba(28,39,32,.97))}
+.feature:hover::before{background:linear-gradient(180deg,rgba(28,39,32,.05),rgba(28,39,32,.36) 34%,rgba(28,39,32,.95) 79%,rgba(28,39,32,.99))}
+.territory .feature{min-height:300px}
+.ecosystem-card .button-row{justify-content:center}.site-footer{color:var(--muted);font-size:12px;text-align:center;padding:8px}
+@media(max-width:850px){#transfer-card .explore-actions{grid-row:auto}}
+@media(max-width:700px){.container{padding:12px 12px 26px}.card{padding:18px 16px}.grid-2{grid-template-columns:1fr;gap:10px}.grid-2>div:first-child .info-item:last-child{border-bottom:1px solid #e5e6db;padding-bottom:12px}.mini-grid{grid-template-columns:1fr;gap:10px}.accordion{gap:9px}.accordion>details>summary{font-size:18px;min-height:60px;padding:11px 12px;gap:7px}.accordion>details>summary:after{flex-basis:24px;height:24px;font-size:17px}.details-content{padding:15px 16px 18px}.hero .button-row a{flex-basis:calc(50% - 4px)}.photo-pair{grid-template-columns:1fr}.territory .feature{min-height:280px}.site-header{padding-bottom:12px}}
+@media(max-width:379px){.accordion{grid-template-columns:1fr}}
 
-
-    /* Condominio: evidenziazione delicata, integrata nell'accordion originale */
-    details.neighbourhood-rules {
-      background: #f4f7fb;
-      border-color: #cbd5e1;
-    }
-    details.neighbourhood-rules summary { color: #334155; }
-    .neighbourhood-rules .quiet-hours {
-      margin: 10px 0 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1px solid #dbe4f0;
-      font-weight: 600;
-    }
-    .neighbourhood-rules .quiet-hours p { margin: 4px 0; }
-    .neighbourhood-rules .details-content > p { margin: 0 0 12px; }
-    .neighbourhood-rules .details-content > p:last-child { margin-bottom: 0; }
-
-    @media (max-width: 720px) {
-      .hero-image { height: 200px; }
-      h1 { font-size: 26px; }
-      .grid-2,
-      .mini-grid { grid-template-columns: 1fr; }
-      .photo-pair { grid-template-columns: 1fr; }
-      .btn,
-      .btn-secondary,
-      .lang-btn { flex-basis: 100%; }
-    }
-  </style>
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero-image" aria-label="Foto di Design Flat | 3' Baggiovara &amp; Maranello"></div>
-
-    <section class="card">
-      <h1>Design Flat | 3' Baggiovara &amp; Maranello</h1>
+  <main class="container">
+    <header class="site-header"><a class="site-brand" href="#stay"><strong>Casa d’Autore</strong><small>F.G.A. House Solutions</small></a><nav class="site-nav" aria-label="Navigation"><a id="localTop" href="./local-guide.html?lang=it"></a><select class="language-menu" id="languageMenu" aria-label="Language"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option></select></nav></header>
+    <div id="stay" class="hero">
+     <div class="hero-media" role="img" aria-label="Casa d’Autore"></div>
+     <section class="hero-content">
+      <h1>Casa d’Autore</h1><p class="listing-name">Design Flat | 3' Baggiovara &amp; Maranello</p>
       <p class="subtitle" id="subtitle"></p>
       <p class="intro-text" id="introText"></p>
-
-      <div class="button-row" aria-label="Selezione lingua">
-        <button class="lang-btn" type="button" data-lang="it" onclick="setLanguage('it')">Italiano</button>
-        <button class="lang-btn" type="button" data-lang="en" onclick="setLanguage('en')">English</button>
-        <button class="lang-btn" type="button" data-lang="fr" onclick="setLanguage('fr')">Français</button>
-        <button class="lang-btn" type="button" data-lang="es" onclick="setLanguage('es')">Español</button>
-        <button class="lang-btn" type="button" data-lang="de" onclick="setLanguage('de')">Deutsch</button>
-      </div>
 
       <div class="button-row">
         <a class="btn" id="mapsButton" href="https://maps.google.com/?q=Via+Don+Pietro+Garagnani+28,+Formigine,+Modena" target="_blank" rel="noopener noreferrer"></a>
         <a class="btn" id="waButton" href="https://wa.me/393290624796?text=Buongiorno%2C%20sono%20un%20ospite%20di%20Design%20Flat%20%7C%203%27%20Baggiovara%20%26%20Maranello" target="_blank" rel="noopener noreferrer"></a>
       </div>
+    </section></div>
+
+    <section class="card" id="transfer-card">
+      <h2 id="transferTitle"></h2><p class="section-intro" id="transferText"></p><p class="transfer-hint" id="transferHint"></p>
+      <div class="explore-actions"><a class="btn" id="transferLink" href="https://transfer.fgahousesolutions.it/?lang=it#richiesta" target="_blank" rel="noopener noreferrer"></a></div>
     </section>
 
     <section class="card">
@@ -456,20 +180,12 @@
       </div>
     </section>
 
-    <section class="card power-card" aria-label="Istruzioni in caso di interruzione della corrente">
-      <details>
-        <summary id="powerTitle"></summary>
-        <div class="details-content">
-          <p id="powerIntro"></p>
-          <ol id="powerSteps"></ol>
-        </div>
-      </details>
-    </section>
+    
 
-    <section class="card">
-      <h2 id="mainInfoTitle"></h2>
+    <section aria-labelledby="mainInfoTitle">
+      <h2 id="mainInfoTitle" class="instructions-heading"></h2>
       <div class="accordion">
-        <details open>
+        <details>
           <summary id="accessTitle"></summary>
           <div class="details-content"><ol class="steps" id="accessList"></ol></div>
         </details>
@@ -508,48 +224,31 @@
           <summary id="checkoutTitle"></summary>
           <div class="details-content"><ul class="list" id="checkoutList"></ul></div>
         </details>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 id="localTitle"></h2>
-      <div class="accordion">
-        <details>
-          <summary id="breakfastTitle"></summary>
-          <div class="details-content">
-            <p class="note" id="breakfastIntro"></p>
-            <ul class="place-list" id="breakfastList"></ul>
-          </div>
-        </details>
-        <details>
-          <summary id="seasonalTitle"></summary>
-          <div class="details-content">
-            <p id="seasonalText"></p>
-            <div class="highlight" id="seasonalNote"></div>
-            <div class="button-row">
-              <a class="btn-secondary" id="seasonalButton" href="https://www.piscinegreenclub.com/" target="_blank" rel="noopener noreferrer"></a>
-              <a class="btn-secondary" id="seasonalMapButton" href="https://maps.google.com/?q=Piscine+Green+Club+Via+Giardini+Nord+444%2Fb+Casinalbo" target="_blank" rel="noopener noreferrer"></a>
-            </div>
-          </div>
-        </details>
-        <details>
-          <summary id="restaurantsTitle"></summary>
-          <div class="details-content">
-            <p class="note" id="restaurantsIntro"></p>
-            <ul class="place-list" id="restaurantsList"></ul>
-          </div>
-        </details>
-        <details>
-          <summary id="aperitifsTitle"></summary>
-          <div class="details-content">
-            <p class="note" id="aperitifsIntro"></p>
-            <ul class="place-list" id="aperitifsList"></ul>
-          </div>
-        </details>
+        <details class="power-card">
+        <summary id="powerTitle"></summary>
+        <div class="details-content">
+          <p id="powerIntro"></p>
+          <ol id="powerSteps"></ol>
+        </div>
+      </details>
         <details>
           <summary id="distancesTitle"></summary>
           <div class="details-content"><ul class="list" id="distancesList"></ul></div>
         </details>
+      </div>
+    </section>
+
+    <section class="territory" aria-labelledby="territoryTitle">
+      <h2 id="territoryTitle"></h2>
+      <div class="territory-grid">
+        <a class="feature feature-city" id="localFeature" href="./local-guide.html?lang=it">
+          <span class="image-note" id="illustrationNote"></span>
+          <h3 id="localTitle"></h3><p id="localFeatureText"></p><span class="feature-link" id="localCTA"></span>
+        </a>
+        <a class="feature feature-motor" id="motorFeature" href="https://transfer.fgahousesolutions.it/motor-valley?lang=it" target="_blank" rel="noopener noreferrer">
+          <span class="image-note" id="motorNote"></span>
+          <h3>Motor Valley</h3><p id="motorText"></p><span class="feature-link" id="motorCTA"></span>
+        </a>
       </div>
     </section>
 
@@ -578,7 +277,8 @@
         <a class="btn-secondary" href="https://ecosistema-fga.fgahousesolutions.workers.dev/#structures" target="_blank" rel="noopener noreferrer" id="ecosystemButton"></a>
       </div>
     </section>
-  </div>
+    <footer class="site-footer">F.G.A. House Solutions · Casa d’Autore</footer>
+  </main>
 
   <script>
     const links = {
@@ -1140,6 +840,8 @@
       }
     };
 
+    const NEW_UI = {"it": {"territoryTitle": "Il territorio", "localTitle": "Suggerimenti di zona", "localFeatureText": "Colazioni, ristoranti, aperitivi e relax tra Casinalbo, Modena e Maranello.", "localCTA": "Apri la guida locale", "motorText": "Musei e itinerari nella terra dei motori, con autista privato su richiesta.", "motorCTA": "Scopri i tour", "transferTitle": "Transfer privati", "transferText": "Aeroporti, stazioni e altre destinazioni: richiedi un preventivo NCC personalizzato. Prezzo e disponibilità saranno confermati dall’operatore.", "transferHint": "Seleziona «Il mio alloggio non è in elenco» e inserisci l’indirizzo. Nessuna tariffa convenzionata.", "transferCTA": "Richiedi un preventivo", "illustrationNote": "Immagine evocativa", "guest": "Guida ospiti", "back": "Torna alla guida dell’alloggio", "localSubtitle": "Scopri i dintorni, i sapori e le esperienze del territorio.", "maps": "Apri Google Maps"}, "en": {"territoryTitle": "Explore the area", "localTitle": "Local recommendations", "localFeatureText": "Breakfast, restaurants, aperitifs and relaxation around Casinalbo, Modena and Maranello.", "localCTA": "Open the local guide", "motorText": "Museums and itineraries in the land of motors, with a private driver on request.", "motorCTA": "Explore the tours", "transferTitle": "Private transfers", "transferText": "Airports, stations and other destinations: request a personalised private transfer quote. The operator will confirm price and availability.", "transferHint": "Choose “My accommodation is not listed” and enter the address. No special agreed rate.", "transferCTA": "Request a quote", "illustrationNote": "Illustrative image", "guest": "Guest guide", "back": "Return to the guest guide", "localSubtitle": "Discover the surroundings, flavours and experiences of the area.", "maps": "Open Google Maps"}, "fr": {"territoryTitle": "Découvrir les environs", "localTitle": "Nos bonnes adresses", "localFeatureText": "Petits-déjeuners, restaurants, apéritifs et détente à Casinalbo, Modène et Maranello.", "localCTA": "Ouvrir le guide local", "motorText": "Musées et itinéraires au pays des moteurs, avec chauffeur privé sur demande.", "motorCTA": "Découvrir les circuits", "transferTitle": "Transferts privés", "transferText": "Aéroports, gares et autres destinations : demandez un devis personnalisé. Le prestataire confirmera le prix et la disponibilité.", "transferHint": "Sélectionnez « Mon hébergement ne figure pas dans la liste » et saisissez l’adresse. Aucun tarif préférentiel.", "transferCTA": "Demander un devis", "illustrationNote": "Image illustrative", "guest": "Guide des hôtes", "back": "Retour au guide du logement", "localSubtitle": "Découvrez les environs, les saveurs et les expériences de la région.", "maps": "Ouvrir Google Maps"}, "es": {"territoryTitle": "Descubre la zona", "localTitle": "Recomendaciones locales", "localFeatureText": "Desayunos, restaurantes, aperitivos y relax entre Casinalbo, Módena y Maranello.", "localCTA": "Abre la guía local", "motorText": "Museos y rutas en la tierra del motor, con conductor privado bajo petición.", "motorCTA": "Descubre los tours", "transferTitle": "Traslados privados", "transferText": "Aeropuertos, estaciones y otros destinos: solicita un presupuesto personalizado. El operador confirmará precio y disponibilidad.", "transferHint": "Selecciona «Mi alojamiento no está en la lista» e introduce la dirección. Sin tarifa concertada.", "transferCTA": "Solicita un presupuesto", "illustrationNote": "Imagen ilustrativa", "guest": "Guía de huéspedes", "back": "Volver a la guía del alojamiento", "localSubtitle": "Descubre los alrededores, los sabores y las experiencias de la zona.", "maps": "Abrir Google Maps"}, "de": {"territoryTitle": "Die Umgebung entdecken", "localTitle": "Empfehlungen vor Ort", "localFeatureText": "Frühstück, Restaurants, Aperitifs und Entspannung rund um Casinalbo, Modena und Maranello.", "localCTA": "Lokalen Guide öffnen", "motorText": "Museen und Touren im Land der Motoren, auf Anfrage mit privatem Fahrer.", "motorCTA": "Touren entdecken", "transferTitle": "Private Transfers", "transferText": "Flughäfen, Bahnhöfe und andere Ziele: Fordern Sie ein individuelles Angebot an. Der Anbieter bestätigt Preis und Verfügbarkeit.", "transferHint": "Wählen Sie „Meine Unterkunft ist nicht aufgeführt“ und geben Sie die Adresse ein. Kein vereinbarter Sondertarif.", "transferCTA": "Angebot anfordern", "illustrationNote": "Beispielbild", "guest": "Gästeführer", "back": "Zurück zum Unterkunftsführer", "localSubtitle": "Entdecken Sie die Umgebung, die kulinarischen Spezialitäten und Erlebnisse der Region.", "maps": "Google Maps öffnen"}};
+    function cleanLabel(s){return s.replace(/^[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D\s]+/u,"");}
     function setText(id, value, asHtml = false) {
       const element = document.getElementById(id);
       if (!element) return;
@@ -1164,7 +866,7 @@
 
       Object.keys(t).forEach(key => {
         if (Array.isArray(t[key]) || typeof t[key] === "object") return;
-        setText(key, t[key], key === "addressValue");
+        setText(key, /(?:Title|Label|Button)$/.test(key) && key !== "wifiPasswordLabel" ? cleanLabel(t[key]) : t[key], key === "addressValue");
       });
 
       renderList("powerSteps", t.powerSteps);
@@ -1174,13 +876,14 @@
       renderList("checkoutList", t.checkoutList);
       renderList("distancesList", t.distancesList);
       renderList("emergencyList", t.emergencyList);
-      renderPlaces("breakfastList", t.breakfastList);
-      renderPlaces("restaurantsList", t.restaurantsList);
-      renderPlaces("aperitifsList", t.aperitifsList);
 
-      document.querySelectorAll(".lang-btn").forEach(button => {
-        button.classList.toggle("active", button.dataset.lang === lang);
-      });
+      const u=NEW_UI[lang];
+      for(const key of ["territoryTitle","localTitle","localFeatureText","localCTA","motorText","motorCTA","transferTitle","transferText","transferHint","illustrationNote"]) setText(key,u[key]);
+      setText("localTop",u.localTitle);setText("motorNote",u.illustrationNote);setText("transferLink",u.transferCTA);
+      document.getElementById("languageMenu").value=lang;
+      for(const id of ["localTop","localFeature"])document.getElementById(id).href="./local-guide.html?lang="+lang;
+      document.getElementById("transferLink").href="https://transfer.fgahousesolutions.it/?lang="+lang+"#richiesta";
+      document.getElementById("motorFeature").href="https://transfer.fgahousesolutions.it/motor-valley?lang="+lang;
 
       const wa = document.getElementById("waButton");
       const messages = {
@@ -1193,7 +896,10 @@
       wa.href = `https://wa.me/393290624796?text=${encodeURIComponent(messages[lang])}`;
     }
 
-    setLanguage("it");
+    const requestedLanguage=new URLSearchParams(location.search).get("lang");
+    const initial=Object.hasOwn(translations,requestedLanguage)?requestedLanguage:"it";
+    document.getElementById("languageMenu").addEventListener("change",e=>{setLanguage(e.target.value);const url=new URL(location.href);url.searchParams.set("lang",e.target.value);if(location.protocol!=="file:") history.replaceState(null,"",url);});
+    setLanguage(initial);
   </script>
 </body>
 </html>
